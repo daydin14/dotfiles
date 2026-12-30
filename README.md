@@ -1,7 +1,78 @@
 # dotfiles
 
+![GNU Bash](https://img.shields.io/badge/GNU%20Bash-4EAA25?style=for-the-badge&logo=GNU%20Bash&logoColor=white)
 ![Bash Script](https://img.shields.io/badge/bash_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white)
 ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white)
+![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
+![Windows Terminal](https://img.shields.io/badge/windows%20terminal-4D4D4D?style=for-the-badge&logo=windows%20terminal&logoColor=white)
+![MIT License](https://img.shields.io/badge/MIT-green?style=for-the-badge)
+
+## Quick Install
+
+Install the Bash profile with one command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/daydin14/dotfiles/master/install.sh | bash
+```
+
+The same installer with `wget`:
+
+```bash
+wget -qO- https://raw.githubusercontent.com/daydin14/dotfiles/master/install.sh | bash
+```
+
+To download, inspect, then run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/daydin14/dotfiles/master/install.sh -o install.sh
+less install.sh
+bash install.sh
+```
+
+The installer:
+
+- Backs up any existing `~/.bashrc` and `~/.bash_profile` with a timestamp suffix (for example `~/.bashrc.20261230-154400`)
+- Downloads this repository's `.bashrc` and `.bash_profile` into your home directory
+- Leaves files unchanged when they already match, so it is safe to re-run
+- Prints what it did and how to reload: `source ~/.bash_profile`
+
+Works with Bash on macOS, Linux, and Git Bash on Windows (Git Bash includes `curl`).
+
+Pin a branch, tag, or commit with `DOTFILES_REF` (or `DOTFILES_VERSION`):
+
+```bash
+DOTFILES_REF=v1.0.0 curl -fsSL https://raw.githubusercontent.com/daydin14/dotfiles/v1.0.0/install.sh | bash
+```
+
+From a local clone:
+
+```bash
+git clone https://github.com/daydin14/dotfiles.git
+cd dotfiles
+bash install.sh
+```
+
+Reload the profile in the current shell:
+
+```bash
+source ~/.bash_profile
+```
+
+### Uninstall / restore from backup
+
+The installer does not delete your previous files. Restore a backup by copying it back over the installed file (replace the timestamp with the one printed during install):
+
+```bash
+cp ~/.bashrc.20261230-154400 ~/.bashrc
+cp ~/.bash_profile.20261230-154400 ~/.bash_profile
+source ~/.bash_profile
+```
+
+If you had no Bash profile before installing, remove the installed files instead:
+
+```bash
+rm ~/.bashrc ~/.bash_profile
+```
 
 ## CLI References
 
@@ -26,7 +97,7 @@ This repository contains a copy of my personal Bash profile in [`.bashrc`](.bash
 
 The NVM setup is optional: if NVM is not installed at `~/.nvm`, the profile skips loading it.
 
-### Installation
+### Manual installation
 
 Create `.bash_profile` and `.bashrc` files in your home directory (~/).
 
@@ -113,3 +184,7 @@ if [ -f ~/.bashrc ]; then
     . ~/.bashrc
 fi
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
